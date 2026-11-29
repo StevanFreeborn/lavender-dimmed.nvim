@@ -30,7 +30,7 @@ function M.load()
   vim.o.background = "dark"
 
   local groups = {}
-  local group_modules = { "editor", "syntax", "treesitter", "lsp", "telescope" }
+  local group_modules = { "editor", "syntax", "treesitter", "lsp", "telescope", "which-key", "dap", "dashboard" }
 
   for _, name in ipairs(group_modules) do
     local g = require("lavender-dimmed.groups." .. name).get(palette, config.options)
