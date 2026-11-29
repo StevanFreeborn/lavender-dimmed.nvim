@@ -14,6 +14,21 @@ function M.load()
   local config = require("lavender-dimmed.config")
   local palette = require("lavender-dimmed.palette").load()
 
+  -- Colorscheme contract (:h colorscheme).
+  --
+  -- `highlight clear` drops groups left behind by the previously loaded theme.
+  -- Clearing `colors_name` first is deliberate: assigning 'background' while a
+  -- colorscheme name is set re-sources that colorscheme, which would re-enter
+  -- this function.
+  vim.cmd("highlight clear")
+
+  if vim.g.syntax_on then
+    vim.cmd("syntax reset")
+  end
+
+  vim.g.colors_name = nil
+  vim.o.background = "dark"
+
   local groups = {}
   local group_modules = { "editor", "syntax", "treesitter", "lsp" }
 
@@ -51,6 +66,10 @@ function M.load()
   for i, color in ipairs(term_colors) do
     vim.g["terminal_color_" .. (i - 1)] = color
   end
+
+  -- Reported by `:colorscheme`, and used by plugins (lualine's "auto" theme,
+  -- nvim-web-devicons, etc.) to detect the active theme.
+  vim.g.colors_name = "lavender-dimmed"
 end
 
 return M
